@@ -4,7 +4,7 @@ export default async function HomePage() {
   const { data, error } = await getProperties();
 
   return (
-    <main>
+    <>
       <h1>Kasa</h1>
       {error && <p role="alert">{error}</p>}
       <ul>
@@ -12,6 +12,6 @@ export default async function HomePage() {
           <li key={property.id}>{property.title}</li>
         ))}
       </ul>
-    </main>
+    </>
   );
 }
