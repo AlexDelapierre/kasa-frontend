@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Property } from "@/types";
 
 export default function PropertyCard({ property }: { property: Property }) {
   return (
-    <article className="flex h-full flex-col">
+    <article className="relative flex h-full flex-col">
       <div className="rounded-t-card relative h-[376px] overflow-hidden bg-white">
         {property.cover && (
           <Image
@@ -17,7 +18,7 @@ export default function PropertyCard({ property }: { property: Property }) {
         <button
           type="button"
           aria-label="Ajouter aux favoris"
-          className="rounded-small bg-light-grey text-dark-grey absolute top-4 right-4 flex size-8 items-center justify-center"
+          className="rounded-small bg-light-grey text-dark-grey absolute top-4 right-4 z-10 flex size-8 items-center justify-center"
         >
           <svg
             width="16"
@@ -34,7 +35,14 @@ export default function PropertyCard({ property }: { property: Property }) {
 
       <div className="rounded-b-card flex min-h-44 flex-1 flex-col justify-between gap-9 bg-white px-6 pt-4 pb-6">
         <div className="flex flex-col gap-2">
-          <h2 className="text-lg font-medium">{property.title}</h2>
+          <h2 className="text-lg font-medium">
+            <Link
+              href={`/properties/${property.slug}`}
+              className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-main-red"
+            >
+              {property.title}
+            </Link>
+          </h2>
           <p className="text-dark-grey text-sm">{property.location}</p>
         </div>
         <p className="flex gap-1.5 text-sm">
