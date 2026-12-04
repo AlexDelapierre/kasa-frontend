@@ -11,7 +11,9 @@ function isShown(position: number) {
 
 describe("PropertyGallery", () => {
   it("affiche la première photo et le compteur", () => {
-    render(<PropertyGallery title="Studio" pictures={pictures} />);
+    render(
+      <PropertyGallery propertyId="1" title="Studio" pictures={pictures} />,
+    );
 
     expect(isShown(1)).toBe(true);
     expect(isShown(2)).toBe(false);
@@ -19,7 +21,9 @@ describe("PropertyGallery", () => {
   });
 
   it("passe à la photo suivante", () => {
-    render(<PropertyGallery title="Studio" pictures={pictures} />);
+    render(
+      <PropertyGallery propertyId="1" title="Studio" pictures={pictures} />,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Photo suivante" }));
 
@@ -29,7 +33,9 @@ describe("PropertyGallery", () => {
   });
 
   it("revient à la première photo après la dernière", () => {
-    render(<PropertyGallery title="Studio" pictures={pictures} />);
+    render(
+      <PropertyGallery propertyId="1" title="Studio" pictures={pictures} />,
+    );
     const next = screen.getByRole("button", { name: "Photo suivante" });
 
     fireEvent.click(next);
@@ -42,7 +48,9 @@ describe("PropertyGallery", () => {
   });
 
   it("va à la dernière photo depuis la première", () => {
-    render(<PropertyGallery title="Studio" pictures={pictures} />);
+    render(
+      <PropertyGallery propertyId="1" title="Studio" pictures={pictures} />,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "Photo précédente" }));
 
@@ -51,7 +59,9 @@ describe("PropertyGallery", () => {
   });
 
   it("affiche la photo choisie avec une vignette", () => {
-    render(<PropertyGallery title="Studio" pictures={pictures} />);
+    render(
+      <PropertyGallery propertyId="1" title="Studio" pictures={pictures} />,
+    );
 
     fireEvent.click(
       screen.getByRole("button", { name: "Afficher la photo 3 sur 3" }),
@@ -61,8 +71,36 @@ describe("PropertyGallery", () => {
     expect(screen.getByText("3 / 3")).toBeTruthy();
   });
 
+  it("affiche les vignettes des autres photos, à la suite de la photo affichée", () => {
+    render(
+      <PropertyGallery propertyId="1" title="Studio" pictures={pictures} />,
+    );
+    const thumbnailNames = () =>
+      screen
+        .getAllByRole("button", { name: /Afficher la photo/ })
+        .map((button) => button.getAttribute("aria-label"));
+
+    expect(thumbnailNames()).toEqual([
+      "Afficher la photo 2 sur 3",
+      "Afficher la photo 3 sur 3",
+    ]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Photo suivante" }));
+
+    expect(thumbnailNames()).toEqual([
+      "Afficher la photo 3 sur 3",
+      "Afficher la photo 1 sur 3",
+    ]);
+  });
+
   it("n'affiche ni flèches, ni compteur, ni vignettes avec une seule photo", () => {
-    render(<PropertyGallery title="Studio" pictures={["/photo-1.jpg"]} />);
+    render(
+      <PropertyGallery
+        propertyId="1"
+        title="Studio"
+        pictures={["/photo-1.jpg"]}
+      />,
+    );
 
     expect(screen.queryByRole("button", { name: "Photo suivante" })).toBeNull();
     expect(
