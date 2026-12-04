@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
+import { logoutAction } from "@/actions";
 
 const links = [
   { href: "/", label: "Accueil" },
@@ -12,7 +13,7 @@ const links = [
   { href: "/favorites", label: "Favoris" },
 ];
 
-export default function MobileMenu() {
+export default function MobileMenu({ isLoggedIn }: { isLoggedIn: boolean }) {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -87,6 +88,24 @@ export default function MobileMenu() {
                 </Link>
               </li>
             ))}
+            <li className="border-light-grey border-b py-7 first:pt-0 last:border-b-0 last:pb-0">
+              {isLoggedIn ? (
+                <form action={logoutAction} onSubmit={close}>
+                  <button type="submit" className="text-2xl">
+                    Se déconnecter
+                  </button>
+                </form>
+              ) : (
+                <Link
+                  href="/login"
+                  aria-current={pathname === "/login" ? "page" : undefined}
+                  onClick={close}
+                  className="text-2xl aria-[current=page]:font-bold aria-[current=page]:text-main-red"
+                >
+                  Se connecter
+                </Link>
+              )}
+            </li>
           </ul>
         </nav>
 
