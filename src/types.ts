@@ -20,3 +20,7 @@ export interface PropertyDetails extends Property {
   equipments: string[];
   tags: string[];
 }
+
+export interface AuthData {
+  token: string;
+}
