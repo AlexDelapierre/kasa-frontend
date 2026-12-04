@@ -16,7 +16,7 @@ export async function generateMetadata({
   return property
     ? {
         title: `${property.title} | Kasa`,
-        description: property.description ?? undefined,
+        description: property.description,
       }
     : {};
 }
@@ -28,13 +28,9 @@ export default async function PropertyPage({
   params,
 }: PageProps<"/properties/[slug]">) {
   const { slug } = await params;
-  const {
-    data: property,
-    error,
-    notFound: isMissing,
-  } = await getProperty(slug);
+  const { data: property, error, status } = await getProperty(slug);
 
-  if (isMissing) {
+  if (status === 404) {
     notFound();
   }
 
@@ -68,7 +64,11 @@ export default async function PropertyPage({
       </div>
 
       <div className="grid gap-2.5 lg:grid-cols-[616px_345px] lg:gap-x-2.5 lg:gap-y-6">
-        <PropertyGallery title={property.title} pictures={property.pictures} />
+        <PropertyGallery
+          propertyId={property.id}
+          title={property.title}
+          pictures={property.pictures}
+        />
 
         <section className="rounded-card border-light-grey flex flex-col gap-10 border bg-white p-6 lg:col-start-1">
           <div className="flex flex-col gap-8">
