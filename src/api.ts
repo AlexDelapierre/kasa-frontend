@@ -2,14 +2,14 @@ import type { Property, PropertyDetails } from "@/types";
 
 async function request<T>(
   path: string,
-): Promise<{ data?: T; error?: string; notFound?: boolean }> {
+): Promise<{ data?: T; error?: string; status?: number }> {
   try {
     const response = await fetch(`${process.env.API_URL}${path}`);
     const body = await response.json();
 
     return response.ok
       ? { data: body }
-      : { error: body.error, notFound: response.status === 404 };
+      : { error: body.error, status: response.status };
   } catch {
     return { error: "Serveur indisponible, réessayez plus tard" };
   }
