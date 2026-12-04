@@ -14,3 +14,9 @@ export interface Property {
     picture: string | null;
   };
 }
+
+export interface PropertyDetails extends Property {
+  pictures: string[];
+  equipments: string[];
+  tags: string[];
+}
