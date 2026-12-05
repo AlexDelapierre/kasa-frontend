@@ -1,8 +1,9 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { login, register } from "@/api";
+import { addFavorite, login, register, removeFavorite } from "@/api";
 
 async function saveToken(token: string) {
   (await cookies()).set("token", token, {
@@ -68,6 +69,24 @@ export async function registerAction(
 
   await saveToken(response.data.token);
   redirect("/");
+}
+
+export async function toggleFavoriteAction(
+  propertyId: string,
+  isFavorite: boolean,
+) {
+  if (isFavorite) {
+    await removeFavorite(propertyId);
+  } else {
+    await addFavorite(propertyId);
+  }
+
+  revalidatePath("/", "layout");
+}
+
+export async function transferFavoritesAction(propertyIds: string[]) {
+  await Promise.all(propertyIds.map((propertyId) => addFavorite(propertyId)));
+  revalidatePath("/", "layout");
 }
 
 export async function logoutAction() {
