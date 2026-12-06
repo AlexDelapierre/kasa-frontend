@@ -128,6 +128,7 @@ export default function PropertyGallery({
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 147px, 25vw"
+                  loading="eager"
                   className="object-cover"
                 />
               </button>
