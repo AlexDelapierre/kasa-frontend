@@ -9,13 +9,15 @@ export default function FavoritesList({
 }: {
   properties: Property[];
 }) {
-  const { ids, isReady } = useFavorites();
+  const { favoriteIds, isReady } = useFavorites();
 
   if (!isReady) {
     return null;
   }
 
-  const favorites = properties.filter((property) => ids.includes(property.id));
+  const favorites = properties.filter((property) =>
+    favoriteIds.includes(property.id),
+  );
 
   if (favorites.length === 0) {
     return <p className="text-center text-sm">Aucun favori pour le moment.</p>;

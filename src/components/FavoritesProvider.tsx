@@ -1,14 +1,21 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+  useTransition,
+} from "react";
+import { toggleFavoriteAction, transferFavoritesAction } from "@/actions";
 
 const storageKey = "kasa_guest_favorites";
 
 const FavoritesContext = createContext<{
-  ids: string[];
+  favoriteIds: string[];
   isReady: boolean;
-  toggle: (id: string) => void;
-}>({ ids: [], isReady: false, toggle: () => {} });
+  toggleFavorite: (id: string) => void;
+}>({ favoriteIds: [], isReady: false, toggleFavorite: () => {} });
 
 export function useFavorites() {
   return useContext(FavoritesContext);
@@ -28,21 +35,45 @@ function parseIds(stored: string | null): string[] {
 }
 
 export default function FavoritesProvider({
+  accountIds,
   children,
 }: {
+  accountIds?: string[];
   children: React.ReactNode;
 }) {
+  const [isPending, startTransition] = useTransition();
   const stored = useSyncExternalStore(
     subscribe,
     () => localStorage.getItem(storageKey) ?? "[]",
     () => null,
   );
-  const ids = parseIds(stored);
+  const isLoggedIn = accountIds !== undefined;
+  const favoriteIds = accountIds ?? parseIds(stored);
 
-  function toggle(id: string) {
-    const nextIds = ids.includes(id)
-      ? ids.filter((currentId) => currentId !== id)
-      : [...ids, id];
+  useEffect(() => {
+    const guestIds = parseIds(stored);
+
+    if (isLoggedIn && guestIds.length > 0) {
+      transferFavoritesAction(guestIds).then(() => {
+        localStorage.removeItem(storageKey);
+        window.dispatchEvent(new Event("storage"));
+      });
+    }
+  }, [isLoggedIn, stored]);
+
+  function toggleFavorite(id: string) {
+    if (isLoggedIn) {
+      if (!isPending) {
+        startTransition(() =>
+          toggleFavoriteAction(id, favoriteIds.includes(id)),
+        );
+      }
+      return;
+    }
+
+    const nextIds = favoriteIds.includes(id)
+      ? favoriteIds.filter((currentId) => currentId !== id)
+      : [...favoriteIds, id];
 
     localStorage.setItem(storageKey, JSON.stringify(nextIds));
     window.dispatchEvent(new Event("storage"));
@@ -50,7 +81,11 @@ export default function FavoritesProvider({
 
   return (
     <FavoritesContext.Provider
-      value={{ ids, isReady: stored !== null, toggle }}
+      value={{
+        favoriteIds,
+        isReady: isLoggedIn || stored !== null,
+        toggleFavorite,
+      }}
     >
       {children}
     </FavoritesContext.Provider>

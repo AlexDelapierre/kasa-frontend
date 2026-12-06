@@ -3,14 +3,14 @@
 import { useFavorites } from "@/components/FavoritesProvider";
 
 export default function FavoriteButton({ propertyId }: { propertyId: string }) {
-  const { ids, toggle } = useFavorites();
-  const isFavorite = ids.includes(propertyId);
+  const { favoriteIds, toggleFavorite } = useFavorites();
+  const isFavorite = favoriteIds.includes(propertyId);
 
   return (
     <button
       type="button"
       aria-label={isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"}
-      onClick={() => toggle(propertyId)}
+      onClick={() => toggleFavorite(propertyId)}
       className={`rounded-small absolute top-4 right-4 z-10 flex size-8 items-center justify-center ${
         isFavorite ? "bg-main-red text-white" : "bg-light-grey text-dark-grey"
       }`}
