@@ -23,4 +23,5 @@ export interface PropertyDetails extends Property {
 
 export interface AuthData {
   token: string;
+  user: { id: number; name: string; picture: string | null };
 }

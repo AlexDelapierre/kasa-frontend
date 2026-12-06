@@ -11,7 +11,9 @@ async function request<T>(
     const response = await fetch(`${process.env.API_URL}${path}`, {
       ...options,
       headers: {
-        "Content-Type": "application/json",
+        ...(typeof options.body === "string"
+          ? { "Content-Type": "application/json" }
+          : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });
@@ -76,4 +78,48 @@ export async function removeFavorite(propertyId: string) {
     `/api/properties/${encodeURIComponent(propertyId)}/favorite`,
     { method: "DELETE" },
   );
+}
+
+export async function becomeOwner(password: string) {
+  return request<AuthData>("/auth/become-owner", {
+    method: "POST",
+    body: JSON.stringify({ password }),
+  });
+}
+
+export async function uploadImage(file: File) {
+  const body = new FormData();
+  body.append("file", file);
+
+  return request<{ url: string }>("/api/uploads/image", {
+    method: "POST",
+    body,
+  });
+}
+
+export async function updateUser(
+  id: number,
+  changes: { name?: string; picture?: string },
+) {
+  return request<{ id: number }>(`/api/users/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(changes),
+  });
+}
+
+export async function createProperty(property: {
+  title: string;
+  description: string;
+  location: string;
+  price_per_night: number;
+  host_id: number;
+  cover: string;
+  pictures: string[];
+  equipments: string[];
+  tags: string[];
+}) {
+  return request<{ slug: string }>("/api/properties", {
+    method: "POST",
+    body: JSON.stringify(property),
+  });
 }
