@@ -3,7 +3,16 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { addFavorite, login, register, removeFavorite } from "@/api";
+import {
+  addFavorite,
+  becomeOwner,
+  createProperty,
+  login,
+  register,
+  removeFavorite,
+  updateUser,
+  uploadImage,
+} from "@/api";
 
 async function saveToken(token: string) {
   (await cookies()).set("token", token, {
@@ -87,6 +96,100 @@ export async function toggleFavoriteAction(
 export async function transferFavoritesAction(propertyIds: string[]) {
   await Promise.all(propertyIds.map((propertyId) => addFavorite(propertyId)));
   revalidatePath("/", "layout");
+}
+
+export async function addPropertyAction(
+  previousState: { error?: string },
+  formData: FormData,
+) {
+  const title = String(formData.get("title")).trim();
+  const description = String(formData.get("description")).trim();
+  const postalCode = String(formData.get("postalCode")).trim();
+  const location = String(formData.get("location")).trim();
+  const price = String(formData.get("price"));
+  const hostName = String(formData.get("hostName")).trim();
+
+  const cover = formData.get("cover") as File;
+  const pictures = (formData.getAll("pictures") as File[]).filter(
+    (file) => file.size > 0,
+  );
+  const hostPicture = formData.get("hostPicture") as File;
+  const equipments = formData.getAll("equipments").map(String);
+  const tags = formData.getAll("tags").map(String);
+
+  if (!cover.size) {
+    return { error: "Ajoutez une image de couverture" };
+  }
+
+  if (equipments.length === 0) {
+    return { error: "Sélectionnez au moins un équipement" };
+  }
+
+  const images = [cover, ...pictures, hostPicture].filter(
+    (file) => file.size > 0,
+  );
+
+  if (images.some((file) => !file.type.startsWith("image/"))) {
+    return { error: "Seules les images sont acceptées" };
+  }
+
+  if (images.some((file) => file.size > 10 * 1024 * 1024)) {
+    return { error: "Chaque image doit faire moins de 10 Mo" };
+  }
+
+  const owner = await becomeOwner(String(formData.get("password")));
+
+  if (!owner.data) {
+    return {
+      error: owner.status === 401 ? "Mot de passe incorrect" : owner.error,
+    };
+  }
+
+  await saveToken(owner.data.token);
+
+  const uploads = await Promise.all(
+    [cover, ...pictures].map((file) => uploadImage(file)),
+  );
+  const hostUpload = hostPicture.size ? await uploadImage(hostPicture) : null;
+  const failedUpload = [...uploads, hostUpload].find(
+    (upload) => upload && !upload.data,
+  );
+
+  if (failedUpload) {
+    return { error: failedUpload.error };
+  }
+
+  const urls = uploads.map(
+    (upload) => `${process.env.API_URL}${upload.data!.url}`,
+  );
+
+  if (hostName || hostUpload) {
+    await updateUser(owner.data.user.id, {
+      ...(hostName ? { name: hostName } : {}),
+      ...(hostUpload
+        ? { picture: `${process.env.API_URL}${hostUpload.data!.url}` }
+        : {}),
+    });
+  }
+
+  const response = await createProperty({
+    title,
+    description,
+    location: `${location} - ${postalCode}`,
+    price_per_night: Number(price),
+    host_id: owner.data.user.id,
+    cover: urls[0],
+    pictures: urls,
+    equipments,
+    tags,
+  });
+
+  if (!response.data) {
+    return { error: response.error };
+  }
+
+  revalidatePath("/", "layout");
+  redirect(`/properties/${response.data.slug}`);
 }
 
 export async function logoutAction() {
