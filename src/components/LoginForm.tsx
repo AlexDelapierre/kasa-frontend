@@ -70,7 +70,7 @@ export default function LoginForm({ next }: { next: string }) {
           </button>
 
           <div className="text-main-red flex flex-col items-center gap-3 text-sm">
-            <button type="button">Mot de passe oublié</button>
+            <span>Mot de passe oublié</span>
             <p>
               Pas encore de compte ?{" "}
               <Link href="/register" className="font-bold">
