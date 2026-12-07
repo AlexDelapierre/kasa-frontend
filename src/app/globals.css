@@ -30,3 +30,9 @@
     font-family: var(--font-sans);
   }
 }
+
+@layer components {
+  .back-link {
+    @apply rounded-card bg-light-grey text-dark-grey inline-flex items-center gap-1 px-4 py-2 text-sm font-medium;
+  }
+}

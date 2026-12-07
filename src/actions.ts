@@ -10,6 +10,7 @@ import {
   login,
   register,
   removeFavorite,
+  sendMessage,
   updateUser,
   uploadImage,
 } from "@/api";
@@ -190,6 +191,30 @@ export async function addPropertyAction(
 
   revalidatePath("/", "layout");
   redirect(`/properties/${response.data.slug}`);
+}
+
+export async function sendMessageAction(
+  previousState: { error?: string; content: string },
+  formData: FormData,
+) {
+  const content = String(formData.get("content")).trim();
+  const response = await sendMessage(
+    String(formData.get("propertyId")),
+    String(formData.get("peerId")),
+    content,
+  );
+
+  if (!response.data) {
+    return {
+      error: response.status
+        ? "Le message n'a pas pu être envoyé"
+        : response.error,
+      content,
+    };
+  }
+
+  revalidatePath("/messages");
+  return { content: "" };
 }
 
 export async function logoutAction() {

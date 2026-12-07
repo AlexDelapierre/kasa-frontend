@@ -25,3 +25,23 @@ export interface AuthData {
   token: string;
   user: { id: number; name: string; picture: string | null };
 }
+
+export interface Conversation {
+  property_id: string;
+  property_title: string;
+  peer: {
+    id: number;
+    name: string;
+    picture: string | null;
+  };
+  last_message: string;
+  last_message_at: string;
+  unread: number;
+}
+
+export interface Message {
+  id: number;
+  sender_id: number;
+  content: string;
+  created_at: string;
+}
