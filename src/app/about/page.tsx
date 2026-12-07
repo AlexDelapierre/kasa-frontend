@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "À propos | Kasa",
+  description:
+    "Chez Kasa, nous croyons que chaque voyage mérite un lieu unique où se sentir bien.",
+};
 
 export default function AboutPage() {
   return (

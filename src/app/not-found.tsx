@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page introuvable | Kasa",
+};
 
 const buttonClassName =
   "rounded-card bg-main-red hover:bg-dark-orange w-[200px] px-8 py-2 text-center text-sm font-medium text-white";
