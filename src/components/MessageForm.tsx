@@ -20,12 +20,12 @@ export default function MessageForm({
       <input type="hidden" name="propertyId" value={propertyId} />
       <input type="hidden" name="peerId" value={peerId} />
 
-      <div className="border-light-grey rounded-card relative border bg-white">
-        <label htmlFor="content" className="sr-only">
+      <div className="border-field-border rounded-card relative border bg-white">
+        <label htmlFor="message" className="sr-only">
           Envoyer un message
         </label>
         <textarea
-          id="content"
+          id="message"
           name="content"
           defaultValue={state.content}
           placeholder="Envoyer un message"
