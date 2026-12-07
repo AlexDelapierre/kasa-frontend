@@ -1,5 +1,11 @@
 import { cookies } from "next/headers";
-import type { AuthData, Property, PropertyDetails } from "@/types";
+import type {
+  AuthData,
+  Conversation,
+  Message,
+  Property,
+  PropertyDetails,
+} from "@/types";
 
 async function request<T>(
   path: string,
@@ -122,4 +128,25 @@ export async function createProperty(property: {
     method: "POST",
     body: JSON.stringify(property),
   });
+}
+
+export async function getConversations() {
+  return request<Conversation[]>("/api/conversations");
+}
+
+export async function getMessages(propertyId: string, peerId: string) {
+  return request<Message[]>(
+    `/api/conversations/${encodeURIComponent(propertyId)}/${encodeURIComponent(peerId)}/messages`,
+  );
+}
+
+export async function sendMessage(
+  propertyId: string,
+  peerId: string,
+  content: string,
+) {
+  return request<Message>(
+    `/api/conversations/${encodeURIComponent(propertyId)}/${encodeURIComponent(peerId)}/messages`,
+    { method: "POST", body: JSON.stringify({ content }) },
+  );
 }
