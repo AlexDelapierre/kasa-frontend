@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { getProperties } from "@/api";
 import FavoritesList from "@/components/FavoritesList";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Vos favoris | Kasa",
+};
 
 export default async function FavoritesPage() {
   const { data, error } = await getProperties();

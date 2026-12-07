@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -5,6 +6,10 @@ import { Fragment } from "react";
 import { getConversations, getMessages, getProperty } from "@/api";
 import MessageForm from "@/components/MessageForm";
 import type { Conversation } from "@/types";
+
+export const metadata: Metadata = {
+  title: "Messagerie | Kasa",
+};
 
 // Afficher l'heure à Paris, sinon le serveur prend son propre fuseau
 const timeFormat = new Intl.DateTimeFormat("fr-FR", {

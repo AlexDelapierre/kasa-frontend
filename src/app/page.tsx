@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getProperties } from "@/api";
 import PropertyCard from "@/components/PropertyCard";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Accueil | Kasa",
+  description:
+    "Avec Kasa, vivez des séjours uniques dans des hébergements chaleureux, sélectionnés avec soin par nos hôtes.",
+};
 
 const steps = [
   {
@@ -39,7 +46,7 @@ export default async function HomePage() {
             src="/banner.jpg"
             alt=""
             fill
-            sizes="(min-width: 1163px) 1115px, calc(100vw - 48px)"
+            sizes="1115px"
             loading="eager"
             className="object-cover"
           />
