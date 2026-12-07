@@ -43,7 +43,13 @@ export default async function PropertyPage({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[1019px] flex-col gap-2.5 px-4 pt-2.5 pb-10 lg:gap-6 lg:px-6 lg:pt-10">
+    <div
+      itemScope
+      itemType="https://schema.org/Accommodation https://schema.org/Product"
+      className="mx-auto flex w-full max-w-[1019px] flex-col gap-2.5 px-4 pt-2.5 pb-10 lg:gap-6 lg:px-6 lg:pt-10"
+    >
+      {property.cover && <link itemProp="image" href={property.cover} />}
+
       <div className="border-light-grey lg:border-b-[0.5px] lg:px-[7px] lg:py-4">
         <Link href="/" className="back-link gap-0">
           <svg
@@ -70,7 +76,9 @@ export default async function PropertyPage({
         <section className="rounded-card border-light-grey flex flex-col gap-10 border bg-white p-6 lg:col-start-1">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
-              <h1 className="text-2xl font-medium">{property.title}</h1>
+              <h1 itemProp="name" className="text-2xl font-medium">
+                {property.title}
+              </h1>
               {property.location && (
                 <p className="text-dark-grey flex items-center gap-2 text-sm">
                   <svg
@@ -82,16 +90,26 @@ export default async function PropertyPage({
                   >
                     <path d="M8 1.64954C10.7562 1.64958 12.9999 3.89332 13 6.64954C13 10.2208 8.40493 14.108 8.20508 14.2775C8.14527 14.3245 8.07262 14.3507 8 14.3507C7.92737 14.3507 7.85474 14.3248 7.79492 14.2736C7.59834 14.1112 3 10.2179 3 6.64954C3.00015 3.89329 5.24373 1.64954 8 1.64954ZM8 2.29114C5.59842 2.29114 3.64077 4.24372 3.64062 6.64954C3.64062 9.51701 7.11113 12.8078 8 13.6027C8.88896 12.8034 12.3584 9.51268 12.3584 6.64954C12.3583 4.24802 10.4058 2.29118 8 2.29114ZM8 4.44836C9.21363 4.44836 10.2011 5.43591 10.2012 6.64954C10.2012 7.86319 9.21365 8.85071 8 8.85071C6.78636 8.85069 5.79883 7.86318 5.79883 6.64954C5.79887 5.43593 6.78639 4.44839 8 4.44836ZM8 5.08997C7.14108 5.08999 6.44047 5.79062 6.44043 6.64954C6.44043 7.50848 7.14106 8.20908 8 8.20911C8.85896 8.20911 9.55957 7.5085 9.55957 6.64954C9.55953 5.79061 8.85894 5.08997 8 5.08997Z" />
                   </svg>
-                  {property.location}
+                  <span itemProp="address">{property.location}</span>
                 </p>
               )}
-              <p className="flex gap-1.5 text-sm">
-                <span className="font-medium">{property.price_per_night}€</span>
+              <p
+                itemProp="offers"
+                itemScope
+                itemType="https://schema.org/Offer"
+                className="flex gap-1.5 text-sm"
+              >
+                <span className="font-medium">
+                  <span itemProp="price">{property.price_per_night}</span>€
+                </span>
+                <meta itemProp="priceCurrency" content="EUR" />
                 <span className="text-dark-grey">par nuit</span>
               </p>
             </div>
             {property.description && (
-              <p className="text-sm">{property.description}</p>
+              <p itemProp="description" className="text-sm">
+                {property.description}
+              </p>
             )}
           </div>
 
@@ -102,9 +120,12 @@ export default async function PropertyPage({
                 {property.equipments.map((equipment) => (
                   <li
                     key={equipment}
+                    itemProp="amenityFeature"
+                    itemScope
+                    itemType="https://schema.org/LocationFeatureSpecification"
                     className="rounded-small bg-light-grey text-dark-grey flex items-center justify-center px-2 py-2 text-center text-xs"
                   >
-                    {equipment}
+                    <span itemProp="name">{equipment}</span>
                   </li>
                 ))}
               </ul>
