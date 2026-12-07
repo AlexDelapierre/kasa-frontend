@@ -45,10 +45,7 @@ export default async function PropertyPage({
   return (
     <div className="mx-auto flex w-full max-w-[1019px] flex-col gap-2.5 px-4 pt-2.5 pb-10 lg:gap-6 lg:px-6 lg:pt-10">
       <div className="border-light-grey lg:border-b-[0.5px] lg:px-[7px] lg:py-4">
-        <Link
-          href="/"
-          className="rounded-card bg-light-grey text-dark-grey inline-flex items-center px-4 py-2 text-sm font-medium"
-        >
+        <Link href="/" className="back-link gap-0">
           <svg
             width="16"
             height="16"

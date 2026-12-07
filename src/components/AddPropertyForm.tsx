@@ -94,10 +94,7 @@ export default function AddPropertyForm() {
       className="mx-auto flex w-full max-w-[1160px] flex-col gap-8 px-6 py-10"
     >
       <div>
-        <Link
-          href="/"
-          className="rounded-card bg-light-grey text-dark-grey inline-flex items-center gap-1 px-4 py-2 text-sm font-medium"
-        >
+        <Link href="/" className="back-link">
           <span aria-hidden="true">←</span> Retour
         </Link>
       </div>
