@@ -75,7 +75,7 @@ export default async function HomePage() {
             vous ressemble.
           </p>
         </div>
-        <ul className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:gap-4">
+        <ul className="flex w-full flex-col gap-2 md:flex-row md:justify-center md:gap-4">
           {steps.map((step) => (
             <li
               key={step.title}
