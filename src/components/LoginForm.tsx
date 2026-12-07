@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { loginAction } from "@/actions";
 
 const inputClassName =
-  "border-light-grey h-10 w-full rounded-sm border bg-white px-2.5 text-sm";
+  "border-field-border h-10 w-full rounded-sm border bg-white px-2.5 text-sm";
 
 export default function LoginForm({ next }: { next: string }) {
   const [state, formAction, isPending] = useActionState(loginAction, {

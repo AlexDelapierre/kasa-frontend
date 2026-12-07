@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { registerAction } from "@/actions";
 
 const inputClassName =
-  "border-light-grey h-10 w-full rounded-sm border bg-white px-2.5 text-sm";
+  "border-field-border h-10 w-full rounded-sm border bg-white px-2.5 text-sm";
 
 export default function RegisterForm() {
   const [state, formAction, isPending] = useActionState(registerAction, {

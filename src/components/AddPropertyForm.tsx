@@ -45,7 +45,7 @@ const tags = [
 ];
 
 const inputClassName =
-  "border-light-grey h-12 w-full rounded-sm border bg-white px-3 text-sm";
+  "border-field-border h-12 w-full rounded-sm border bg-white px-3 text-sm";
 
 const cardClassName =
   "rounded-card border-light-grey flex flex-col gap-5 border bg-white p-6 md:p-[100px_100px]";
@@ -148,7 +148,7 @@ export default function AddPropertyForm() {
               placeholder="Décrivez votre propriété en détail..."
               required
               rows={6}
-              className="border-light-grey w-full rounded-sm border bg-white p-3 text-sm"
+              className="border-field-border w-full rounded-sm border bg-white p-3 text-sm"
             />
           </label>
 
@@ -186,7 +186,7 @@ export default function AddPropertyForm() {
             <div className="flex flex-col gap-2">
               <span className="text-base font-medium">Image de couverture</span>
               <div className="flex gap-3">
-                <span className="border-light-grey flex h-12 flex-1 items-center truncate rounded-sm border bg-white px-3 text-sm">
+                <span className="border-field-border flex h-12 flex-1 items-center truncate rounded-sm border bg-white px-3 text-sm">
                   {previews.cover?.name}
                 </span>
                 <label className={plusButtonClassName}>
@@ -223,7 +223,7 @@ export default function AddPropertyForm() {
               {pictureKeys.map((key, index) => (
                 <div key={key} className="flex flex-col gap-2">
                   <div className="flex gap-3">
-                    <span className="border-light-grey flex h-12 flex-1 items-center truncate rounded-sm border bg-white px-3 text-sm">
+                    <span className="border-field-border flex h-12 flex-1 items-center truncate rounded-sm border bg-white px-3 text-sm">
                       {previews[key]?.name}
                     </span>
                     <label className={plusButtonClassName}>
@@ -278,7 +278,7 @@ export default function AddPropertyForm() {
             <div className="flex flex-col gap-2">
               <span className="text-base font-medium">Photo de profil</span>
               <div className="flex gap-3">
-                <span className="border-light-grey flex h-12 flex-1 items-center truncate rounded-sm border bg-white px-3 text-sm">
+                <span className="border-field-border flex h-12 flex-1 items-center truncate rounded-sm border bg-white px-3 text-sm">
                   {previews.host?.name}
                 </span>
                 <label className={plusButtonClassName}>
