@@ -162,13 +162,13 @@ export default async function PropertyPage({
             </p>
           </div>
           <Link
-            href={`/messages?id=${property.host.id}`}
+            href={`/messages?property=${property.id}&peer=${property.host.id}`}
             className={buttonClassName}
           >
             Contacter l’hôte
           </Link>
           <Link
-            href={`/messages?id=${property.host.id}`}
+            href={`/messages?property=${property.id}&peer=${property.host.id}`}
             className={buttonClassName}
           >
             Envoyer un message
