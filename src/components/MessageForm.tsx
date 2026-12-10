@@ -32,7 +32,7 @@ export default function MessageForm({
           required
           maxLength={2000}
           rows={2}
-          className="w-full resize-none bg-transparent p-3 pr-14 text-sm"
+          className="block w-full resize-none bg-transparent p-3 pr-14 text-sm"
         />
         <button
           type="submit"
