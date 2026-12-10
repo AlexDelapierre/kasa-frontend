@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProperty } from "@/api";
+import { getProperty, getUserId } from "@/api";
 import PropertyGallery from "@/components/PropertyGallery";
 
 export const dynamic = "force-dynamic";
@@ -41,6 +41,8 @@ export default async function PropertyPage({
       </p>
     );
   }
+
+  const isHost = (await getUserId()) === property.host.id;
 
   return (
     <div
@@ -179,18 +181,22 @@ export default async function PropertyPage({
               {property.rating_avg}
             </p>
           </div>
-          <Link
-            href={`/messages?property=${property.id}&peer=${property.host.id}`}
-            className={buttonClassName}
-          >
-            Contacter l’hôte
-          </Link>
-          <Link
-            href={`/messages?property=${property.id}&peer=${property.host.id}`}
-            className={buttonClassName}
-          >
-            Envoyer un message
-          </Link>
+          {!isHost && (
+            <>
+              <Link
+                href={`/messages?property=${property.id}&peer=${property.host.id}`}
+                className={buttonClassName}
+              >
+                Contacter l’hôte
+              </Link>
+              <Link
+                href={`/messages?property=${property.id}&peer=${property.host.id}`}
+                className={buttonClassName}
+              >
+                Envoyer un message
+              </Link>
+            </>
+          )}
         </section>
       </div>
     </div>

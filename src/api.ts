@@ -55,21 +55,31 @@ export async function getProperty(slug: string) {
   return request<PropertyDetails>(`/api/properties/${slug}`);
 }
 
-export async function getFavorites() {
+export async function getUserId() {
   const token = (await cookies()).get("token")?.value;
 
   if (!token) {
-    return {};
+    return;
   }
 
   try {
     const { id } = JSON.parse(
       Buffer.from(token.split(".")[1], "base64url").toString(),
     );
-    return request<Property[]>(`/api/users/${id}/favorites`);
+    return id as number;
   } catch {
+    return;
+  }
+}
+
+export async function getFavorites() {
+  const id = await getUserId();
+
+  if (!id) {
     return {};
   }
+
+  return request<Property[]>(`/api/users/${id}/favorites`);
 }
 
 export async function addFavorite(propertyId: string) {
